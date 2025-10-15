@@ -1,0 +1,14 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Query {
+  """Hola Mundo es lo que retorna"""
+  hello: String!
+  randomNumber: Float!
+
+  """
+  Genera un número aleatorio desde 0 hasta el valor indicado (sin incluirlo, por defecto 6)
+  """
+  randomFromZeroTo(to: Int): Int!
+}
