@@ -2,6 +2,20 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type Todo {
+  id: Int!
+  description: String!
+  done: Boolean!
+}
+
+"""Todo quick aggregations"""
+type AggregationsType {
+  total: Int!
+  completed: Int!
+  pending: Int!
+  totalTodosCompleted: Int! @deprecated(reason: "Most use completed instead")
+}
+
 type Query {
   """Hola Mundo es lo que retorna"""
   hello: String!
@@ -11,4 +25,29 @@ type Query {
   Genera un número aleatorio desde 0 hasta el valor indicado (sin incluirlo, por defecto 6)
   """
   randomFromZeroTo(to: Int): Int!
+  todos(status: Boolean): [Todo!]!
+  todo(id: Int!): Todo!
+  totalTodos: Int!
+  completedTodos: Int!
+  pendingTodos: Int!
+  aggregations: AggregationsType!
+}
+
+type Mutation {
+  createTodo(createTodoInput: CreateTodoInput!): Todo!
+  updateTodo(updateTodoInput: UpdateTodoInput!): Todo!
+  removeTodo(id: Int!): Boolean!
+}
+
+input CreateTodoInput {
+  """Descripción de la tarea"""
+  description: String!
+}
+
+input UpdateTodoInput {
+  id: Int!
+
+  """Descripción de la tarea"""
+  description: String
+  done: Boolean
 }
